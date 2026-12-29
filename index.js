@@ -32,7 +32,7 @@ const ACTIONS = ['overview', 'read', 'search', 'write', 'delete', 'merge', 'favo
 const KINDS = ['domain', 'term', 'tool', 'flow', 'task', 'profile']
 const FAVORITE_KINDS = ['term', 'tool', 'flow', 'task']
 const TERM_TEXT_FIELDS = ['term', 'pos', 'definition', 'explain', 'example', 'exampleResult', 'exampleImage']
-const TERM_LIST_FIELDS = ['tags']
+const TERM_LIST_FIELDS = ['aliases', 'tags']
 const PROFILE_TEXT_FIELDS = ['level', 'descriptionAbility']
 const PROFILE_LIST_FIELDS = ['evidence', 'misconceptions', 'preferences']
 
