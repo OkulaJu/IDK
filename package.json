@@ -1,0 +1,57 @@
+{
+  "name": "dsh-idk-glossary",
+  "version": "1.0.0",
+  "description": "IDK terminology library: an IDK glossary panel in the DSH sidebar and the idk_library agent tool for reading and updating the local store maintained by the idk skill.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "skill",
+    "glossary",
+    "idk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OkulaJu/IDK.git"
+  },
+  "homepage": "https://github.com/OkulaJu/IDK#readme",
+  "bugs": {
+    "url": "https://github.com/OkulaJu/IDK/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "skill",
+    "examples"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

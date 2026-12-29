@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:05:00.000Z",
+  "profile": {
+    "summary": "合成示例画像：用于展示数据结构，不对应任何真实用户。",
+    "notes": [
+      "示例数据可以安全删除，不影响插件或技能。"
+    ],
+    "domains": {
+      "coffee-brewing": {
+        "level": "novice",
+        "descriptionAbility": "合成示例：能说出想了解手冲咖啡，但还没掌握相关术语。",
+        "evidence": [
+          "示例输入：“这杯喝起来又酸又涩，是不是萃取有问题？”"
+        ],
+        "misconceptions": [
+          "待验证：可能把萃取和研磨度混为一谈（示例）。"
+        ],
+        "preferences": [
+          "喜欢先用比喻理解，再看具体步骤。"
+        ],
+        "updatedAt": "2026-01-01T00:03:00.000Z"
+      }
+    },
+    "updatedAt": "2026-01-01T00:03:00.000Z"
+  },
+  "domains": [
+    {
+      "id": "coffee-brewing",
+      "title": "手冲咖啡入门（示例）",
+      "kind": "domain",
+      "level": "入门",
+      "summary": "一份完全合成的示例领域，用最基础的手冲咖啡术语演示 IDK 术语库的数据结构。",
+      "terms": [
+        {
+          "id": "t-extraction",
+          "term": "萃取（Extraction）",
+          "aliases": [
+            "萃取",
+            "Extraction"
+          ],
+          "pos": "名词",
+          "definition": "用水把咖啡粉中的可溶物带出来的过程。",
+          "explain": "可以理解为把咖啡里的味道“冲出来”；水温、研磨度和时间都是常见的影响因素。",
+          "example": "这杯喝起来又酸又涩，是不是萃取有问题？",
+          "exampleResult": "可能有关，但还需要结合研磨度、水温和时间一起判断。",
+          "exampleImage": "",
+          "related": [
+            "研磨度（Grind size）",
+            "粉水比（Brew ratio）"
+          ],
+          "tags": [
+            "示例",
+            "基础"
+          ],
+          "tool": "",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        },
+        {
+          "id": "t-grind-size",
+          "term": "研磨度（Grind size）",
+          "aliases": [
+            "研磨度",
+            "Grind size"
+          ],
+          "pos": "名词",
+          "definition": "咖啡豆被磨成粉的粗细程度。",
+          "explain": "越细的粉通常萃取越快，越粗的粉通常萃取越慢。",
+          "example": "把咖啡豆磨得像细砂糖一样粗细，适合手冲吗？",
+          "exampleResult": "“细砂糖粗细”常被当作手冲的中等研磨示例，但具体还要看豆子和配方。",
+          "exampleImage": "",
+          "related": [
+            "萃取（Extraction）",
+            "粉水比（Brew ratio）"
+          ],
+          "tags": [
+            "示例"
+          ],
+          "tool": "磨豆机",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        },
+        {
+          "id": "t-brew-ratio",
+          "term": "粉水比（Brew ratio）",
+          "aliases": [
+            "粉水比",
+            "Brew ratio"
+          ],
+          "pos": "名词",
+          "definition": "咖啡粉重量和用水的比例。",
+          "explain": "像配方里的水量刻度：例如 1 克咖啡粉配 15 克水，可以写成 1:15。",
+          "example": "15 克咖啡粉用 225 克水，粉水比是多少？",
+          "exampleResult": "1:15（225 ÷ 15 = 15）。",
+          "exampleImage": "",
+          "related": [
+            "萃取（Extraction）",
+            "研磨度（Grind size）"
+          ],
+          "tags": [
+            "示例"
+          ],
+          "tool": "计时电子秤",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        }
+      ],
+      "flows": [
+        {
+          "id": "fl-sample-pour-over",
+          "title": "从零开始冲一杯手冲咖啡（示例）",
+          "description": "合成示例流程，仅用于演示术语库的流程结构。",
+          "steps": [
+            {
+              "id": "s-1",
+              "title": "准备器具和原料",
+              "detail": "准备咖啡豆、磨豆机、滤杯、滤纸、手冲壶、电子秤和计时器。",
+              "terms": [
+                "研磨度（Grind size）",
+                "粉水比（Brew ratio）"
+              ],
+              "tools": [
+                "磨豆机",
+                "计时电子秤"
+              ]
+            },
+            {
+              "id": "s-2",
+              "title": "确定配方",
+              "detail": "先决定咖啡粉重量和用水量，从而确定粉水比。",
+              "terms": [
+                "粉水比（Brew ratio）"
+              ],
+              "tools": [
+                "计时电子秤"
+              ]
+            },
+            {
+              "id": "s-3",
+              "title": "研磨并注水",
+              "detail": "按需要的研磨度磨豆，然后开始注水萃取；记录时间和味道，再调整参数。",
+              "terms": [
+                "研磨度（Grind size）",
+                "萃取（Extraction）"
+              ],
+              "tools": [
+                "磨豆机",
+                "计时电子秤"
+              ]
+            }
+          ],
+          "createdAt": "2026-01-01T00:02:00.000Z",
+          "updatedAt": "2026-01-01T00:02:00.000Z"
+        }
+      ],
+      "tools": [
+        {
+          "id": "tl-sample-scale",
+          "name": "计时电子秤",
+          "installed": true,
+          "summary": "示例中的计时与称重工具，用来称量咖啡粉和水量并记录时间。",
+          "capabilities": [
+            "称量咖啡粉和水量",
+            "记录萃取时间"
+          ],
+          "examples": [
+            {
+              "title": "示例：称 15 克咖啡粉",
+              "description": "把咖啡粉放入滤杯后清零，再称取 15 克。",
+              "link": ""
+            }
+          ],
+          "links": [],
+          "terms": [
+            "粉水比（Brew ratio）",
+            "研磨度（Grind size）"
+          ],
+          "createdAt": "2026-01-01T00:02:00.000Z",
+          "updatedAt": "2026-01-01T00:02:00.000Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "tk-sample-intro",
+          "title": "先讲讲手冲咖啡是什么",
+          "description": "我对咖啡不太懂，想先知道手冲咖啡是什么、需要哪些工具，以及常见的几个术语是什么意思。先别给我太多细节，用简单的比喻说明就行。",
+          "tags": [
+            "示例",
+            "入门"
+          ],
+          "createdAt": "2026-01-01T00:02:00.000Z",
+          "updatedAt": "2026-01-01T00:02:00.000Z"
+        },
+        {
+          "id": "tk-sample-ratio",
+          "title": "帮我看这份手冲配方",
+          "description": "我有一份手冲配方：15 克咖啡粉、225 克水。请先确认粉水比是多少，再用新手能听懂的话解释研磨度和萃取这两个词。",
+          "tags": [
+            "示例",
+            "入门"
+          ],
+          "createdAt": "2026-01-01T00:02:00.000Z",
+          "updatedAt": "2026-01-01T00:02:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:05:00.000Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "log-sample-001",
+      "at": "2026-01-01T00:04:00.000Z",
+      "task": "示例：了解手冲咖啡的基础术语",
+      "domainIds": [
+        "coffee-brewing"
+      ],
+      "userWording": "idk 我想先弄懂手冲咖啡的几个词",
+      "ambiguities": [
+        "用户想先了解器具还是先了解萃取术语（示例）"
+      ],
+      "assumptions": [
+        "先给出三个基础术语和一段流程（示例）"
+      ],
+      "assessment": {
+        "coffee-brewing": {
+          "level": "novice"
+        }
+      },
+      "outcome": "示例：已写入基础术语与流程；本记录为合成内容。"
+    }
+  ]
+}

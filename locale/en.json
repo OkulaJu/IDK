@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "IDK glossary",
+    "description": "Browse the terminology library that the idk skill prepares for your tasks. Open IDK glossary from the left navigation for a read-only panel with per-domain terms, flows, tools, complete task phrasing examples, the learner profile, and session notes. Also gives agents the idk_library tool to read and update the local store (default ~/.dsh/idk, configurable with storeDir). Data stays on this machine; the panel never modifies it, and disabling the plugin keeps the files in place."
+  }
+}
