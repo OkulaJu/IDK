@@ -9,6 +9,7 @@ window.__ModuleLoader__.load({
     const PANEL_ID = 'idk-glossary'
     const API = '/idk-glossary/library.json'
     const FAVORITE_API = '/idk-glossary/favorite'
+    const SETTINGS_API = '/idk-glossary/settings'
     const PROFILE = '__profile__'
     const SESSIONS = '__sessions__'
     const FAVORITES = '__favorites__'
@@ -63,7 +64,7 @@ window.__ModuleLoader__.load({
         emptyTitle: '术语库还是空的',
         emptyBody: '回到对话里说一句 idk，或直接调用 idk 技能；Agent 会为本次任务整理术语、流程和参考说法，并把它们记到这里。',
         emptyExample: '“idk，我想做……但不太确定该怎么描述。”',
-        footer: '在对话里说 idk，让 Agent 补充或更新 · 只读浏览（星标可收藏）· 数据仅保存在本机',
+        footer: '在对话里说 idk，让 Agent 补充或更新 · 可收藏条目、可开关隐式收集 · 数据仅保存在本机',
         explain: '通俗解释',
         example: '例句',
         exampleResult: '例句结果',
@@ -130,6 +131,9 @@ window.__ModuleLoader__.load({
         organizeFailed: '无法启动整理：{error}',
         favoriteFailed: '收藏操作失败：{error}',
         organizeUnavailable: '当前环境暂不支持启动整理会话。',
+        implicitLabel: '隐式收集',
+        implicitHint: '开启后，每个普通对话轮次都会注入一次仅当轮有效的隐式收集指引；修改从下一轮开始生效。',
+        implicitFailed: '切换隐式收集失败：{error}',
       },
       en: {
         panel: 'IDK glossary',
@@ -165,7 +169,7 @@ window.__ModuleLoader__.load({
         emptyTitle: 'The glossary is still empty',
         emptyBody: 'Go back to the conversation and say idk, or invoke the idk skill directly. The agent will prepare the terms, flows, and phrasing references for this task and record them here.',
         emptyExample: '“idk, I want to … but I am not sure how to describe it.”',
-        footer: 'Say idk in a conversation to add or update entries · read-only view (star to favorite) · data stays on this machine',
+        footer: 'Say idk in a conversation to add or update entries · favorite entries and toggle implicit collection · data stays on this machine',
         explain: 'In plain words',
         example: 'Example',
         exampleResult: 'Example result',
@@ -232,6 +236,9 @@ window.__ModuleLoader__.load({
         organizeFailed: 'Could not start the tidy-up: {error}',
         favoriteFailed: 'Favorite update failed: {error}',
         organizeUnavailable: 'This environment cannot start a tidy-up session.',
+        implicitLabel: 'Implicit collection',
+        implicitHint: 'When on, each ordinary conversation turn receives a turn-scoped collection guide; changes take effect on the next turn.',
+        implicitFailed: 'Could not change implicit collection: {error}',
       },
     }
 
@@ -259,6 +266,14 @@ window.__ModuleLoader__.load({
 .idk-btn:disabled { opacity: .6; cursor: default; }
 .idk-btn-primary { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); font-weight: 600; }
 .idk-btn-ghost { border-color: transparent; background: transparent; }
+.idk-switch { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 2px 0 6px; color: var(--dsw-alias-label-secondary); font-size: 13px; white-space: nowrap; flex: none; }
+.idk-switch-label { color: var(--dsw-alias-label-secondary); }
+.idk-switch-btn { all: unset; position: relative; display: inline-flex; align-items: center; width: 38px; height: 22px; padding: 2px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 999px; background: var(--dsw-alias-bg-layer-2); cursor: pointer; flex: none; box-sizing: border-box; }
+.idk-switch-btn:hover { border-color: var(--dsw-alias-label-secondary); }
+.idk-switch-btn[aria-checked="true"] { background: var(--dsw-alias-brand-primary); border-color: var(--dsw-alias-brand-primary); }
+.idk-switch-btn:disabled { opacity: .6; cursor: default; }
+.idk-switch-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--dsw-alias-bg-base); transition: transform .15s ease; }
+.idk-switch-btn[aria-checked="true"] .idk-switch-thumb { transform: translateX(16px); }
 .idk-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 12.5px; color: var(--dsw-alias-label-secondary); margin-bottom: 18px; }
 .idk-meta-dot { opacity: .55; }
 .idk-meta-path { display: inline-flex; align-items: center; max-width: 100%; padding: 2px 8px; border-radius: 6px; background: var(--dsw-alias-bg-layer-2); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
@@ -391,6 +406,7 @@ window.__ModuleLoader__.load({
 :root[data-platform='darwin'] .idk-page { padding-top: calc(26px + var(--dsh-frame-top-clearance, 48px)); }
 @media (prefers-reduced-motion: reduce) {
   .idk-spinner, .idk-spin { animation: none; }
+  .idk-switch-btn, .idk-switch-thumb { transition: none; }
 }
 `
 
@@ -903,6 +919,8 @@ window.__ModuleLoader__.load({
       const [organizeOpen, setOrganizeOpen] = useState(false)
       const [organizing, setOrganizing] = useState(false)
       const [organizeError, setOrganizeError] = useState('')
+      const [implicitBusy, setImplicitBusy] = useState(false)
+      const [implicitError, setImplicitError] = useState('')
       const requestSeq = useRef(0)
 
       const load = useCallback(async (mode) => {
@@ -946,6 +964,7 @@ window.__ModuleLoader__.load({
       const snapshot = state.data
       const library = snapshot && snapshot.library ? snapshot.library : null
       const storeDir = snapshot && snapshot.storeDir ? snapshot.storeDir : ''
+      const implicitOn = Boolean(snapshot && snapshot.implicitCollection === true)
       const domains = useMemo(() => records(library ? library.domains : null), [library])
 
       const activeKey = useMemo(() => {
@@ -1006,6 +1025,28 @@ window.__ModuleLoader__.load({
         busy: (kind, id) => favBusy === favoriteKey(kind, id),
         toggle: toggleFavorite,
       }), [favoriteIds, favBusy, toggleFavorite])
+
+      const toggleImplicit = useCallback(async () => {
+        if (implicitBusy || !snapshot) return
+        const next = !implicitOn
+        setImplicitBusy(true)
+        setImplicitError('')
+        try {
+          const res = await fetch(SETTINGS_API, {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'content-type': 'application/json', accept: 'application/json' },
+            body: JSON.stringify({ implicitCollection: next }),
+          })
+          const body = await res.json().catch(() => null)
+          if (!res.ok || !body || body.ok === false) throw new Error(body && body.error ? body.error : ('HTTP ' + res.status))
+          const value = typeof body.implicitCollection === 'boolean' ? body.implicitCollection : next
+          setState(prev => prev.data ? { ...prev, data: { ...prev.data, implicitCollection: value } } : prev)
+        } catch (err) {
+          setImplicitError((err && err.message) ? err.message : String(err))
+        } finally {
+          setImplicitBusy(false)
+        }
+      }, [snapshot, implicitOn, implicitBusy])
 
       const searchHits = useMemo(() => {
         const q = search.trim().toLowerCase()
@@ -1328,6 +1369,16 @@ window.__ModuleLoader__.load({
                   type: 'button', className: 'idk-search-clear', 'aria-label': t('clearSearch'), title: t('clearSearch'),
                   onClick: () => setSearch(''),
                 }, '×') : null),
+              h('div', { className: 'idk-switch' },
+                h('span', { id: 'idk-implicit-label', className: 'idk-switch-label' }, t('implicitLabel')),
+                h('button', {
+                  type: 'button', className: 'idk-switch-btn', role: 'switch',
+                  'aria-checked': implicitOn ? 'true' : 'false',
+                  'aria-labelledby': 'idk-implicit-label',
+                  title: t('implicitHint'),
+                  disabled: implicitBusy || !snapshot,
+                  onClick: toggleImplicit,
+                }, h('span', { className: 'idk-switch-thumb', 'aria-hidden': true }))),
               h('button', {
                 type: 'button', className: 'idk-btn', onClick: () => { setOrganizeOpen(true); setOrganizeError('') },
                 'aria-haspopup': 'dialog', 'aria-expanded': organizeOpen ? 'true' : 'false',
@@ -1361,6 +1412,8 @@ window.__ModuleLoader__.load({
                 type: 'button', className: 'idk-btn idk-btn-primary', disabled: organizing,
                 onClick: confirmOrganize,
               }, organizing ? t('starting') : t('continueOrganize')))) : null,
+          implicitError ? h('div', { className: 'idk-banner', role: 'alert' },
+            h('span', null, t('implicitFailed', { error: implicitError }))) : null,
           state.error && library ? h('div', { className: 'idk-banner', role: 'alert' },
             h('span', null, state.error),
             h('button', { type: 'button', className: 'idk-btn idk-btn-ghost', onClick: () => load('manual') }, t('retry'))) : null,

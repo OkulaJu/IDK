@@ -436,5 +436,8 @@
       },
       "outcome": "补充了仓库、提交、分支、合并与拉取请求等术语。"
     }
-  ]
+  ],
+  "settings": {
+    "implicitCollection": true
+  }
 }

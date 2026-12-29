@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "IDK glossary",
-    "description": "Browse the terminology library maintained by the idk skill. Open IDK glossary from the left navigation to view per-domain terms, flows, tools, complete task phrasing examples, the learner profile, and session notes; star entries to save them and review them in Favorites. Start a unified cleanup from the panel after confirming the model-usage notice. Agents use the idk_library tool to read and update the normalized local store (default ~/.dsh/idk, configurable with storeDir), and ordinary conversations can receive a per-turn, turn-scoped implicit-collection guide. Data stays on this machine; the plugin is experimental and its format and behavior may change, and disabling it keeps the files in place."
+    "description": "Browse the terminology library maintained by the idk skill. Open IDK glossary from the left navigation to view per-domain terms, flows, tools, complete task phrasing examples, the learner profile, and session notes; star entries to save them and review them in Favorites. Start a unified cleanup from the panel after confirming the model-usage notice. Agents use the idk_library tool to read and update the normalized local store (default ~/.dsh/idk, configurable with storeDir). The panel's Implicit collection switch controls whether ordinary conversations receive a per-turn, turn-scoped collection guide. Data stays on this machine; the plugin is experimental and its format and behavior may change, and disabling it keeps the files in place."
   }
 }

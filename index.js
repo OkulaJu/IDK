@@ -11,7 +11,8 @@
  *   - the `idk_library` agent tool (idk_library),
  *   - a read-only snapshot route for the Web panel,
  *   - a POST route for favorite toggles,
- *   - a per-turn implicit "idk collection" skill injection (config implicitCollection, default on).
+ *   - a per-turn implicit "idk collection" skill injection, controlled by the panel's
+ *     persistent switch (config implicitCollection supplies the default).
  */
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
@@ -24,6 +25,7 @@ export const inject = ['tools', 'webServer']
 const TOOL_NAME = 'idk_library'
 const ROUTE_PATH = '/idk-glossary/library.json'
 const FAVORITE_PATH = '/idk-glossary/favorite'
+const SETTINGS_PATH = '/idk-glossary/settings'
 const SCHEMA_VERSION = 2
 const LEVELS = ['novice', 'basic', 'intermediate', 'advanced']
 const ACTIONS = ['overview', 'read', 'search', 'write', 'delete', 'merge', 'favorite', 'unfavorite', 'log', 'export']
@@ -111,6 +113,21 @@ function createInjectedMessage(textValue) {
   })
 }
 
+function normalizeSettings(raw) {
+  const source = isObj(raw) ? raw : {}
+  return {
+    implicitCollection: typeof source.implicitCollection === 'boolean' ? source.implicitCollection : null,
+  }
+}
+
+/** A saved panel choice wins; the config value is only a fallback until the user makes one. */
+function resolveImplicitCollection(lib, fallbackEnabled = true) {
+  const stored = lib && isObj(lib.settings) && typeof lib.settings.implicitCollection === 'boolean'
+    ? lib.settings.implicitCollection
+    : null
+  return stored === null ? fallbackEnabled === true : stored
+}
+
 // ---------------------------------------------------------------------------
 // schema v2 records
 // ---------------------------------------------------------------------------
@@ -129,6 +146,7 @@ function emptyLibrary() {
     profile: { summary: '', notes: [], domains: {}, updatedAt: null },
     favorites: [],
     sessions: [],
+    settings: { implicitCollection: null },
   }
 }
 
@@ -403,6 +421,7 @@ function normalizeV2(raw) {
   lib.profile = normalizeProfile(raw.profile)
   lib.favorites = Array.isArray(raw.favorites) ? raw.favorites : []
   lib.sessions = normalizeSessions(raw.sessions)
+  lib.settings = normalizeSettings(raw.settings)
   // resolve v2 domainId/title references that may have been written by hand
   for (const term of Object.values(lib.terms)) {
     if (term.domainId && !lib.domains[term.domainId]) {
@@ -1714,11 +1733,32 @@ export function createStore(storeDir) {
       })
     },
     apply,
-    /** Full snapshot for the read-only Web panel. */
-    snapshot() {
+    /** Full snapshot for the Web panel, including the effective implicit-collection state. */
+    snapshot(fallbackImplicitCollection = true) {
       return serialize(async () => {
         const lib = await load()
-        return { ok: true, storeDir: dir, generatedAt: nowIso(), library: lib }
+        return {
+          ok: true,
+          storeDir: dir,
+          generatedAt: nowIso(),
+          implicitCollection: resolveImplicitCollection(lib, fallbackImplicitCollection),
+          library: lib,
+        }
+      })
+    },
+    /** Effective implicit-collection state for the next ordinary user turn. */
+    implicitCollectionEnabled(fallbackImplicitCollection = true) {
+      return serialize(async () => resolveImplicitCollection(await load(), fallbackImplicitCollection))
+    },
+    /** Persist the panel's implicit-collection switch in library.json (does not rewrite Markdown exports). */
+    setImplicitCollection(enabled) {
+      if (typeof enabled !== 'boolean') throw new Error('implicitCollection 必须是 true 或 false')
+      return serialize(async () => {
+        const lib = await load()
+        lib.settings = normalizeSettings(lib.settings)
+        lib.settings.implicitCollection = enabled
+        await writeAt(lib)
+        return { ok: true, implicitCollection: enabled }
       })
     },
     /** Toggle one favorite from the panel (does not rewrite Markdown exports). */
@@ -1849,6 +1889,8 @@ export async function apply(ctx, config = {}) {
   const configured = isObj(config) ? text(config.storeDir) : ''
   const store = createStore(configured ? path.resolve(expandHome(configured)) : defaultStoreDir())
   await store.init()
+  // The config value seeds the switch; a saved panel choice takes precedence afterwards.
+  const implicitDefaultEnabled = !isObj(config) || config.implicitCollection !== false
 
   const registeredTool = ctx.effect(() => ctx.tools.register(buildTool(store)), 'idk-glossary: tool')
   const registeredRoute = ctx.effect(() => ctx.webServer.register({
@@ -1857,7 +1899,7 @@ export async function apply(ctx, config = {}) {
     auth: 'required',
     async resource() {
       try {
-        const snapshot = await store.snapshot()
+        const snapshot = await store.snapshot(implicitDefaultEnabled)
         return new Response(JSON.stringify(snapshot), {
           status: 200,
           headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
@@ -1895,38 +1937,66 @@ export async function apply(ctx, config = {}) {
     },
   }), 'idk-glossary: favorite route')
 
-  // Per-turn implicit collection: inject the implicit skill once at step 1 of a turn
-  // when a human user message does not explicitly invoke idk. The message remains
-  // in history for that turn only by its own wording; later turns get a fresh copy.
-  const implicitEnabled = !isObj(config) || config.implicitCollection !== false
-  let implicitListener = () => {}
-  if (implicitEnabled) {
-    implicitListener = ctx.on('agent/pre-step', async ({ agent, messages, step, signal }, next) => {
-      const decision = await next()
-      if (decision.kind === 'reject' || step !== 1 || signal?.aborted) return decision
-      if (!Array.isArray(messages) || !messages.some(m => m && m.source?.kind === 'user')) return decision
-      if (invokesIdkExplicitly(messages)) return decision
-      const origin = agent?.session?.header?.origin
-      if (origin === 'subagent' || origin === 'side') return decision
-      let textValue = ''
+  const registeredSettings = ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: SETTINGS_PATH,
+    auth: 'required',
+    async handler(req, res) {
+      if (String(req.method || 'GET').toUpperCase() !== 'POST') {
+        jsonResponse(res, 405, { ok: false, error: 'Method Not Allowed' }, { Allow: 'POST' })
+        return
+      }
       try {
-        textValue = await loadImplicitSkillText()
-      } catch {
-        return decision
+        const body = await readJsonBody(req)
+        if (typeof body.implicitCollection !== 'boolean') throw new Error('implicitCollection 必须是 true 或 false')
+        const result = await store.setImplicitCollection(body.implicitCollection)
+        jsonResponse(res, 200, result)
+      } catch (err) {
+        const message = err && err.message ? err.message : String(err)
+        jsonResponse(res, 400, { ok: false, error: message })
       }
-      if (!textValue) return decision
-      return {
-        ...decision,
-        messages: [...decision.messages, createInjectedMessage(textValue)],
-      }
-    })
-  }
+    },
+  }), 'idk-glossary: settings route')
+
+  // Per-turn implicit collection: inject the implicit skill once at step 1 of a turn
+  // when a human user message does not explicitly invoke idk and the switch is on.
+  // The message remains in history for that turn only by its own wording; later turns
+  // get a fresh copy. The switch is evaluated for every eligible turn, so changing it
+  // from the panel takes effect on the next ordinary user turn without a reload.
+  let implicitListener = () => {}
+  implicitListener = ctx.on('agent/pre-step', async ({ agent, messages, step, signal }, next) => {
+    const decision = await next()
+    if (decision.kind === 'reject' || step !== 1 || signal?.aborted) return decision
+    if (!Array.isArray(messages) || !messages.some(m => m && m.source?.kind === 'user')) return decision
+    if (invokesIdkExplicitly(messages)) return decision
+    const origin = agent?.session?.header?.origin
+    if (origin === 'subagent' || origin === 'side') return decision
+    let enabled = true
+    try {
+      enabled = await store.implicitCollectionEnabled(implicitDefaultEnabled)
+    } catch {
+      return decision
+    }
+    if (!enabled) return decision
+    let textValue = ''
+    try {
+      textValue = await loadImplicitSkillText()
+    } catch {
+      return decision
+    }
+    if (!textValue) return decision
+    return {
+      ...decision,
+      messages: [...decision.messages, createInjectedMessage(textValue)],
+    }
+  })
 
   return () => {
     if (typeof implicitListener === 'function') implicitListener()
     if (typeof registeredTool === 'function') registeredTool()
     if (typeof registeredRoute === 'function') registeredRoute()
     if (typeof registeredFavorite === 'function') registeredFavorite()
+    if (typeof registeredSettings === 'function') registeredSettings()
   }
 }
 
@@ -1941,8 +2011,10 @@ export const internals = {
   normalizeLibrary,
   createInjectedMessage,
   invokesIdkExplicitly,
+  resolveImplicitCollection,
   ROUTE_PATH,
   FAVORITE_PATH,
+  SETTINGS_PATH,
   TOOL_NAME,
   SCHEMA_VERSION,
 }

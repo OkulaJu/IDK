@@ -23,11 +23,14 @@
   "tasks":   { "<taskId>": { "title": "", "description": "", "domainIds": ["<domainId>"], "tags": [] } },
   "favorites": [{ "kind": "term|tool|flow|task", "id": "<entryId>" }],
   "profile": { "summary": "", "notes": [], "domains": { "<domainId>": { "level": "", "descriptionAbility": "", "evidence": [], "misconceptions": [], "preferences": [] } }, "updatedAt": null },
-  "sessions": [{ "id": "", "at": "", "task": "", "domainIds": [], "userWording": "", "ambiguities": [], "assumptions": [], "assessment": {}, "outcome": "" }]
+  "sessions": [{ "id": "", "at": "", "task": "", "domainIds": [], "userWording": "", "ambiguities": [], "assumptions": [], "assessment": {}, "outcome": "" }],
+  "settings": { "implicitCollection": true }
 }
 ```
 
 条目 id 是字典的键；记录内部不重复存 id。`relatedIds`、`toolIds`、`termIds`、`domainIds` 都是 id 引用。
+
+`settings.implicitCollection` 是面板顶部「隐式收集」开关持久化的值（`true` / `false`）；未设置或为 `null` 时，由插件配置 `implicitCollection` 决定默认值。面板的开关选择从下一轮普通对话开始生效。
 
 ## 工具动作
 
@@ -149,7 +152,7 @@
 
 - 目录：`$DSH_HOME/idk`，未设置时为 `~/.dsh/idk`。
 - 文件：`library.json`（数据源）、`glossary.md`（术语集）、`profile.md`（画像）、`sessions.md`（会话记录）、`README.md`（目录说明）。
-- 每个写入/合并/删除动作自动重写 Markdown；`export` 可手动重导。收藏切换只写入 `library.json` 的 `favorites`。
+- 每个写入/合并/删除动作自动重写 Markdown；`export` 可手动重导。收藏切换只写入 `library.json` 的 `favorites`；面板的隐式收集开关只写入 `settings.implicitCollection`。
 - version 1（领域嵌套在数组里、术语在 domain 下）首次读取时自动迁移为 version 2，并在同目录留下 `library.v1.bak*.json` 备份。迁移后的基础领域可能需要像 `SKILL.md` 的统一整理那样重新归类。
 
 ## 无插件时的降级写法
