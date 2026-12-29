@@ -1,7 +1,390 @@
 {
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-01-01T00:00:00.000Z",
   "updatedAt": "2026-01-01T00:05:00.000Z",
+  "domains": {
+    "git-collaboration": {
+      "title": "Git 版本控制与协作",
+      "aliases": [],
+      "summary": "分布式版本控制系统 Git 的核心概念与团队协作流程。",
+      "level": "入门",
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:05:00.000Z"
+    }
+  },
+  "terms": {
+    "t-repository": {
+      "term": "仓库（Repository）",
+      "aliases": [
+        "版本库",
+        "Repo"
+      ],
+      "pos": "名词",
+      "definition": "保存项目文件及其完整提交历史的版本控制存储。",
+      "explain": "由工作区、暂存区和提交历史组成；本地仓库可以拥有独立于远端仓库的提交历史。",
+      "example": "把项目目录初始化为一个 Git 仓库。",
+      "exampleResult": "该目录中出现 .git 目录，项目开始由 Git 记录变更。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-commit",
+        "t-remote"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "基础"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-remote": {
+      "term": "远程仓库（Remote）",
+      "aliases": [
+        "远端仓库",
+        "Remote"
+      ],
+      "pos": "名词",
+      "definition": "托管在服务器或平台上的仓库副本，可用来推送和拉取提交。",
+      "explain": "本地仓库通过远端引用与之关联；git push 发送提交，git fetch 或 git pull 获取提交。",
+      "example": "把本地主干分支推送到名为 origin 的远程仓库。",
+      "exampleResult": "远程仓库的对应分支更新为与本地主干相同的提交。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-repository",
+        "t-pull-request"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "协作"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-commit": {
+      "term": "提交（Commit）",
+      "aliases": [
+        "版本记录",
+        "Commit"
+      ],
+      "pos": "名词",
+      "definition": "记录一组文件快照及其元数据（作者、时间、父提交和提交说明）的对象。",
+      "explain": "提交是不可变的快照，通常用提交哈希或标签引用。",
+      "example": "为修复登录页样式的改动创建一个提交。",
+      "exampleResult": "新提交保存该改动的文件快照，并指向它的父提交。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-staging-area",
+        "t-branch"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "基础"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-staging-area": {
+      "term": "暂存区（Staging area）",
+      "aliases": [
+        "索引",
+        "Index"
+      ],
+      "pos": "名词",
+      "definition": "介于工作区与提交之间的区域，用来选择下一次提交包含的改动。",
+      "explain": "通过 git add 把工作区的改动放入暂存区；git commit 只记录暂存区中的内容。",
+      "example": "把两个相关文件的修改加入暂存区后提交。",
+      "exampleResult": "提交只包含暂存区中的这两个文件改动。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-commit",
+        "t-repository"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "基础"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-branch": {
+      "term": "分支（Branch）",
+      "aliases": [
+        "Branch"
+      ],
+      "pos": "名词",
+      "definition": "指向某一提交的可移动引用，用来隔离不同的开发工作。",
+      "explain": "新建分支会创建一个指向所选提交的引用；该分支上的新提交会让这个引用向前移动。",
+      "example": "从主干创建一个用于实现搜索功能的分支。",
+      "exampleResult": "新分支与主干指向同一个提交；在该分支上创建的新提交只属于该分支。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-merge",
+        "t-pull-request"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "协作"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-merge": {
+      "term": "合并（Merge）",
+      "aliases": [
+        "Merge"
+      ],
+      "pos": "名词",
+      "definition": "把两个分支的提交历史整合到一起的操作。",
+      "explain": "若两个分支自共同祖先以来修改了不同内容，Git 通常可以自动生成合并提交。",
+      "example": "将功能分支合并回主干分支。",
+      "exampleResult": "主干分支包含功能分支的提交，并生成合并提交或完成快进。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-branch",
+        "t-merge-conflict"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "协作"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-merge-conflict": {
+      "term": "合并冲突（Merge conflict）",
+      "aliases": [
+        "Merge conflict"
+      ],
+      "pos": "名词",
+      "definition": "合并或变基时，不同提交对同一文件同一位置做出不兼容修改，Git 无法自动决定保留哪一方的情况。",
+      "explain": "Git 在冲突文件中标记两边的改动，需要人工编辑解决并再次提交。",
+      "example": "两人修改了同一段配置后合并分支，出现了合并冲突。",
+      "exampleResult": "合并暂停，等待编辑冲突文件并提交解决结果。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-merge"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "协作"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-pull-request": {
+      "term": "拉取请求（Pull request）",
+      "aliases": [
+        "PR",
+        "Pull request"
+      ],
+      "pos": "名词",
+      "definition": "托管平台上请求把一个分支的改动合并到目标分支的协作机制。",
+      "explain": "开发者先推送分支，再在平台上发起请求，经评审后合并；GitHub 等平台以此作为合并前的审查入口。",
+      "example": "为功能分支创建一个拉取请求，请求合并到主干。",
+      "exampleResult": "平台展示改动差异，供评审者审阅后合并。",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-branch",
+        "t-merge"
+      ],
+      "toolIds": [
+        "tl-github"
+      ],
+      "tags": [
+        "协作"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    }
+  },
+  "tools": {
+    "tl-git": {
+      "name": "Git",
+      "aliases": [],
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "installed": true,
+      "summary": "分布式版本控制系统，用于记录文件变更和协调多人开发。",
+      "capabilities": [
+        "初始化仓库并记录文件快照",
+        "创建与切换分支",
+        "合并分支并解决冲突",
+        "与远程仓库同步提交"
+      ],
+      "examples": [
+        {
+          "title": "创建特性分支",
+          "description": "git switch -c feature/search",
+          "link": "https://git-scm.com/docs/git-switch"
+        }
+      ],
+      "links": [
+        "https://git-scm.com/"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    },
+    "tl-github": {
+      "name": "GitHub",
+      "aliases": [
+        "GitHub 平台"
+      ],
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "installed": null,
+      "summary": "托管 Git 仓库并提供 Issue、拉取请求与评审协作的代码托管平台。",
+      "capabilities": [
+        "托管远程仓库",
+        "管理拉取请求与代码评审",
+        "通过 REST API 自动化协作流程"
+      ],
+      "examples": [
+        {
+          "title": "发起拉取请求",
+          "description": "在 GitHub 上为特性分支创建拉取请求",
+          "link": "https://docs.github.com/"
+        }
+      ],
+      "links": [
+        "https://github.com/"
+      ],
+      "createdAt": "2026-12-29T14:18:59.770Z",
+      "updatedAt": "2026-12-29T14:19:53.322Z"
+    }
+  },
+  "flows": {
+    "fl-feature-branch": {
+      "title": "特性分支协作流程",
+      "description": "在团队仓库中通过分支、拉取请求和评审合入改动的典型流程。",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "steps": [
+        {
+          "id": "s-1",
+          "title": "创建分支",
+          "detail": "从主干分支创建一个命名清晰的特性分支。",
+          "termIds": [
+            "t-branch"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-2",
+          "title": "开发并暂存改动",
+          "detail": "在分支上修改文件，把准备提交的改动加入暂存区。",
+          "termIds": [
+            "t-staging-area"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-3",
+          "title": "提交改动",
+          "detail": "把暂存区内容提交到特性分支，并写明简洁的提交说明。",
+          "termIds": [
+            "t-commit"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-4",
+          "title": "推送并创建拉取请求",
+          "detail": "把分支推送到远程仓库，再创建拉取请求请求合入主干。",
+          "termIds": [
+            "t-pull-request"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-5",
+          "title": "评审与合并",
+          "detail": "评审通过后合并分支；若出现合并冲突，先解决冲突再完成合并。",
+          "termIds": [
+            "t-merge",
+            "t-merge-conflict"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        }
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    }
+  },
+  "tasks": {
+    "tk-git-concepts": {
+      "title": "解释几个 Git 基础概念",
+      "description": "我对 Git 不太熟悉。请先用简明的话解释仓库、提交和分支分别是什么，再说明它们之间的关系。",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "tags": [
+        "入门",
+        "概念"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    },
+    "tk-feature-branch": {
+      "title": "把改动整理到功能分支",
+      "description": "我想把搜索功能的改动放到一个单独的分支上，并在提交前检查暂存区里有哪些文件。请说明需要哪些命令以及每一步的作用。",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "tags": [
+        "入门",
+        "协作"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    },
+    "tk-merge-conflict": {
+      "title": "解决一次合并冲突",
+      "description": "合并功能分支时出现了冲突。请说明冲突文件的常见标记，以及如何修改、重新暂存并完成合并。",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "tags": [
+        "协作",
+        "排错"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    }
+  },
   "profile": {
     "summary": "偏好先理解核心概念再动手操作，对版本控制的术语掌握有限。",
     "notes": [
@@ -26,341 +409,7 @@
     },
     "updatedAt": "2026-01-01T00:03:00.000Z"
   },
-  "domains": [
-    {
-      "id": "git-collaboration",
-      "title": "Git 版本控制与协作",
-      "kind": "domain",
-      "level": "入门",
-      "summary": "分布式版本控制系统 Git 的核心概念与团队协作流程。",
-      "terms": [
-        {
-          "id": "t-repository",
-          "term": "仓库（Repository）",
-          "aliases": [
-            "版本库",
-            "Repo"
-          ],
-          "pos": "名词",
-          "definition": "保存项目文件及其完整提交历史的版本控制存储。",
-          "explain": "由工作区、暂存区和提交历史组成；本地仓库可以拥有独立于远端仓库的提交历史。",
-          "example": "把项目目录初始化为一个 Git 仓库。",
-          "exampleResult": "该目录中出现 .git 目录，项目开始由 Git 记录变更。",
-          "exampleImage": "",
-          "related": [
-            "提交（Commit）",
-            "远程仓库（Remote）"
-          ],
-          "tags": [
-            "基础"
-          ],
-          "tool": "Git",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        },
-        {
-          "id": "t-remote",
-          "term": "远程仓库（Remote）",
-          "aliases": [
-            "远端仓库",
-            "Remote"
-          ],
-          "pos": "名词",
-          "definition": "托管在服务器或平台上的仓库副本，可用来推送和拉取提交。",
-          "explain": "本地仓库通过远端引用与之关联；git push 发送提交，git fetch 或 git pull 获取提交。",
-          "example": "把本地主干分支推送到名为 origin 的远程仓库。",
-          "exampleResult": "远程仓库的对应分支更新为与本地主干相同的提交。",
-          "exampleImage": "",
-          "related": [
-            "仓库（Repository）",
-            "拉取请求（Pull request）"
-          ],
-          "tags": [
-            "协作"
-          ],
-          "tool": "Git",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        },
-        {
-          "id": "t-commit",
-          "term": "提交（Commit）",
-          "aliases": [
-            "版本记录",
-            "Commit"
-          ],
-          "pos": "名词",
-          "definition": "记录一组文件快照及其元数据（作者、时间、父提交和提交说明）的对象。",
-          "explain": "提交是不可变的快照，通常用提交哈希或标签引用。",
-          "example": "为修复登录页样式的改动创建一个提交。",
-          "exampleResult": "新提交保存该改动的文件快照，并指向它的父提交。",
-          "exampleImage": "",
-          "related": [
-            "暂存区（Staging area）",
-            "分支（Branch）"
-          ],
-          "tags": [
-            "基础"
-          ],
-          "tool": "Git",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        },
-        {
-          "id": "t-staging-area",
-          "term": "暂存区（Staging area）",
-          "aliases": [
-            "索引",
-            "Index"
-          ],
-          "pos": "名词",
-          "definition": "介于工作区与提交之间的区域，用来选择下一次提交包含的改动。",
-          "explain": "通过 git add 把工作区的改动放入暂存区；git commit 只记录暂存区中的内容。",
-          "example": "把两个相关文件的修改加入暂存区后提交。",
-          "exampleResult": "提交只包含暂存区中的这两个文件改动。",
-          "exampleImage": "",
-          "related": [
-            "提交（Commit）",
-            "仓库（Repository）"
-          ],
-          "tags": [
-            "基础"
-          ],
-          "tool": "Git",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        },
-        {
-          "id": "t-branch",
-          "term": "分支（Branch）",
-          "aliases": [
-            "Branch"
-          ],
-          "pos": "名词",
-          "definition": "指向某一提交的可移动引用，用来隔离不同的开发工作。",
-          "explain": "新建分支会创建一个指向所选提交的引用；该分支上的新提交会让这个引用向前移动。",
-          "example": "从主干创建一个用于实现搜索功能的分支。",
-          "exampleResult": "新分支与主干指向同一个提交；在该分支上创建的新提交只属于该分支。",
-          "exampleImage": "",
-          "related": [
-            "合并（Merge）",
-            "拉取请求（Pull request）"
-          ],
-          "tags": [
-            "协作"
-          ],
-          "tool": "Git",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        },
-        {
-          "id": "t-merge",
-          "term": "合并（Merge）",
-          "aliases": [
-            "Merge"
-          ],
-          "pos": "名词",
-          "definition": "把两个分支的提交历史整合到一起的操作。",
-          "explain": "若两个分支自共同祖先以来修改了不同内容，Git 通常可以自动生成合并提交。",
-          "example": "将功能分支合并回主干分支。",
-          "exampleResult": "主干分支包含功能分支的提交，并生成合并提交或完成快进。",
-          "exampleImage": "",
-          "related": [
-            "分支（Branch）",
-            "合并冲突（Merge conflict）"
-          ],
-          "tags": [
-            "协作"
-          ],
-          "tool": "Git",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        },
-        {
-          "id": "t-merge-conflict",
-          "term": "合并冲突（Merge conflict）",
-          "aliases": [
-            "Merge conflict"
-          ],
-          "pos": "名词",
-          "definition": "合并或变基时，不同提交对同一文件同一位置做出不兼容修改，Git 无法自动决定保留哪一方的情况。",
-          "explain": "Git 在冲突文件中标记两边的改动，需要人工编辑解决并再次提交。",
-          "example": "两人修改了同一段配置后合并分支，出现了合并冲突。",
-          "exampleResult": "合并暂停，等待编辑冲突文件并提交解决结果。",
-          "exampleImage": "",
-          "related": [
-            "合并（Merge）"
-          ],
-          "tags": [
-            "协作"
-          ],
-          "tool": "Git",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        },
-        {
-          "id": "t-pull-request",
-          "term": "拉取请求（Pull request）",
-          "aliases": [
-            "PR",
-            "Pull request"
-          ],
-          "pos": "名词",
-          "definition": "托管平台上请求把一个分支的改动合并到目标分支的协作机制。",
-          "explain": "开发者先推送分支，再在平台上发起请求，经评审后合并；GitHub 等平台以此作为合并前的审查入口。",
-          "example": "为功能分支创建一个拉取请求，请求合并到主干。",
-          "exampleResult": "平台展示改动差异，供评审者审阅后合并。",
-          "exampleImage": "",
-          "related": [
-            "分支（Branch）",
-            "合并（Merge）"
-          ],
-          "tags": [
-            "协作"
-          ],
-          "tool": "GitHub",
-          "createdAt": "2026-01-01T00:01:00.000Z",
-          "updatedAt": "2026-01-01T00:01:00.000Z"
-        }
-      ],
-      "flows": [
-        {
-          "id": "fl-feature-branch",
-          "title": "特性分支协作流程",
-          "description": "在团队仓库中通过分支、拉取请求和评审合入改动的典型流程。",
-          "steps": [
-            {
-              "id": "s-1",
-              "title": "创建分支",
-              "detail": "从主干分支创建一个命名清晰的特性分支。",
-              "terms": [
-                "分支（Branch）"
-              ],
-              "tools": [
-                "Git"
-              ]
-            },
-            {
-              "id": "s-2",
-              "title": "开发并暂存改动",
-              "detail": "在分支上修改文件，把准备提交的改动加入暂存区。",
-              "terms": [
-                "暂存区（Staging area）"
-              ],
-              "tools": [
-                "Git"
-              ]
-            },
-            {
-              "id": "s-3",
-              "title": "提交改动",
-              "detail": "把暂存区内容提交到特性分支，并写明简洁的提交说明。",
-              "terms": [
-                "提交（Commit）"
-              ],
-              "tools": [
-                "Git"
-              ]
-            },
-            {
-              "id": "s-4",
-              "title": "推送并创建拉取请求",
-              "detail": "把分支推送到远程仓库，再创建拉取请求请求合入主干。",
-              "terms": [
-                "拉取请求（Pull request）"
-              ],
-              "tools": [
-                "Git"
-              ]
-            },
-            {
-              "id": "s-5",
-              "title": "评审与合并",
-              "detail": "评审通过后合并分支；若出现合并冲突，先解决冲突再完成合并。",
-              "terms": [
-                "合并（Merge）",
-                "合并冲突（Merge conflict）"
-              ],
-              "tools": [
-                "Git"
-              ]
-            }
-          ],
-          "createdAt": "2026-01-01T00:02:00.000Z",
-          "updatedAt": "2026-01-01T00:02:00.000Z"
-        }
-      ],
-      "tools": [
-        {
-          "id": "tl-git",
-          "name": "Git",
-          "installed": true,
-          "summary": "分布式版本控制系统，用于记录文件变更和协调多人开发。",
-          "capabilities": [
-            "初始化仓库并记录文件快照",
-            "创建与切换分支",
-            "合并分支并解决冲突",
-            "与远程仓库同步提交"
-          ],
-          "examples": [
-            {
-              "title": "创建特性分支",
-              "description": "git switch -c feature/search",
-              "link": "https://git-scm.com/docs/git-switch"
-            }
-          ],
-          "links": [
-            "https://git-scm.com/"
-          ],
-          "terms": [
-            "仓库（Repository）",
-            "提交（Commit）",
-            "分支（Branch）",
-            "合并（Merge）"
-          ],
-          "createdAt": "2026-01-01T00:02:00.000Z",
-          "updatedAt": "2026-01-01T00:02:00.000Z"
-        }
-      ],
-      "tasks": [
-        {
-          "id": "tk-git-concepts",
-          "title": "解释几个 Git 基础概念",
-          "description": "我对 Git 不太熟悉。请先用简明的话解释仓库、提交和分支分别是什么，再说明它们之间的关系。",
-          "tags": [
-            "入门",
-            "概念"
-          ],
-          "createdAt": "2026-01-01T00:02:00.000Z",
-          "updatedAt": "2026-01-01T00:02:00.000Z"
-        },
-        {
-          "id": "tk-feature-branch",
-          "title": "把改动整理到功能分支",
-          "description": "我想把搜索功能的改动放到一个单独的分支上，并在提交前检查暂存区里有哪些文件。请说明需要哪些命令以及每一步的作用。",
-          "tags": [
-            "入门",
-            "协作"
-          ],
-          "createdAt": "2026-01-01T00:02:00.000Z",
-          "updatedAt": "2026-01-01T00:02:00.000Z"
-        },
-        {
-          "id": "tk-merge-conflict",
-          "title": "解决一次合并冲突",
-          "description": "合并功能分支时出现了冲突。请说明冲突文件的常见标记，以及如何修改、重新暂存并完成合并。",
-          "tags": [
-            "协作",
-            "排错"
-          ],
-          "createdAt": "2026-01-01T00:02:00.000Z",
-          "updatedAt": "2026-01-01T00:02:00.000Z"
-        }
-      ],
-      "createdAt": "2026-01-01T00:01:00.000Z",
-      "updatedAt": "2026-01-01T00:05:00.000Z"
-    }
-  ],
+  "favorites": [],
   "sessions": [
     {
       "id": "log-sample-001",
