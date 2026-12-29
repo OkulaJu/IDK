@@ -3,22 +3,23 @@
   "createdAt": "2026-01-01T00:00:00.000Z",
   "updatedAt": "2026-01-01T00:05:00.000Z",
   "profile": {
-    "summary": "合成示例画像：用于展示数据结构，不对应任何真实用户。",
+    "summary": "偏好先理解核心概念再动手操作，对版本控制的术语掌握有限。",
     "notes": [
-      "示例数据可以安全删除，不影响插件或技能。"
+      "解释命令时说明它影响的区域：工作区、暂存区或提交历史。"
     ],
     "domains": {
-      "coffee-brewing": {
+      "git-collaboration": {
         "level": "novice",
-        "descriptionAbility": "合成示例：能说出想了解手冲咖啡，但还没掌握相关术语。",
+        "descriptionAbility": "能说明想用分支隔离改动，但尚未掌握暂存区与提交的区别。",
         "evidence": [
-          "示例输入：“这杯喝起来又酸又涩，是不是萃取有问题？”"
+          "用“把改动单独放一个分支”描述功能开发流程",
+          "询问暂存区与提交的区别"
         ],
         "misconceptions": [
-          "待验证：可能把萃取和研磨度混为一谈（示例）。"
+          "可能把提交理解为文件状态的普通副本，而非不可变快照（待验证）"
         ],
         "preferences": [
-          "喜欢先用比喻理解，再看具体步骤。"
+          "先看简明定义，再看具体命令和示例"
         ],
         "updatedAt": "2026-01-01T00:03:00.000Z"
       }
@@ -27,127 +28,261 @@
   },
   "domains": [
     {
-      "id": "coffee-brewing",
-      "title": "手冲咖啡入门（示例）",
+      "id": "git-collaboration",
+      "title": "Git 版本控制与协作",
       "kind": "domain",
       "level": "入门",
-      "summary": "一份完全合成的示例领域，用最基础的手冲咖啡术语演示 IDK 术语库的数据结构。",
+      "summary": "分布式版本控制系统 Git 的核心概念与团队协作流程。",
       "terms": [
         {
-          "id": "t-extraction",
-          "term": "萃取（Extraction）",
+          "id": "t-repository",
+          "term": "仓库（Repository）",
           "aliases": [
-            "萃取",
-            "Extraction"
+            "版本库",
+            "Repo"
           ],
           "pos": "名词",
-          "definition": "用水把咖啡粉中的可溶物带出来的过程。",
-          "explain": "可以理解为把咖啡里的味道“冲出来”；水温、研磨度和时间都是常见的影响因素。",
-          "example": "这杯喝起来又酸又涩，是不是萃取有问题？",
-          "exampleResult": "可能有关，但还需要结合研磨度、水温和时间一起判断。",
+          "definition": "保存项目文件及其完整提交历史的版本控制存储。",
+          "explain": "由工作区、暂存区和提交历史组成；本地仓库可以拥有独立于远端仓库的提交历史。",
+          "example": "把项目目录初始化为一个 Git 仓库。",
+          "exampleResult": "该目录中出现 .git 目录，项目开始由 Git 记录变更。",
           "exampleImage": "",
           "related": [
-            "研磨度（Grind size）",
-            "粉水比（Brew ratio）"
+            "提交（Commit）",
+            "远程仓库（Remote）"
           ],
           "tags": [
-            "示例",
             "基础"
           ],
-          "tool": "",
+          "tool": "Git",
           "createdAt": "2026-01-01T00:01:00.000Z",
           "updatedAt": "2026-01-01T00:01:00.000Z"
         },
         {
-          "id": "t-grind-size",
-          "term": "研磨度（Grind size）",
+          "id": "t-remote",
+          "term": "远程仓库（Remote）",
           "aliases": [
-            "研磨度",
-            "Grind size"
+            "远端仓库",
+            "Remote"
           ],
           "pos": "名词",
-          "definition": "咖啡豆被磨成粉的粗细程度。",
-          "explain": "越细的粉通常萃取越快，越粗的粉通常萃取越慢。",
-          "example": "把咖啡豆磨得像细砂糖一样粗细，适合手冲吗？",
-          "exampleResult": "“细砂糖粗细”常被当作手冲的中等研磨示例，但具体还要看豆子和配方。",
+          "definition": "托管在服务器或平台上的仓库副本，可用来推送和拉取提交。",
+          "explain": "本地仓库通过远端引用与之关联；git push 发送提交，git fetch 或 git pull 获取提交。",
+          "example": "把本地主干分支推送到名为 origin 的远程仓库。",
+          "exampleResult": "远程仓库的对应分支更新为与本地主干相同的提交。",
           "exampleImage": "",
           "related": [
-            "萃取（Extraction）",
-            "粉水比（Brew ratio）"
+            "仓库（Repository）",
+            "拉取请求（Pull request）"
           ],
           "tags": [
-            "示例"
+            "协作"
           ],
-          "tool": "磨豆机",
+          "tool": "Git",
           "createdAt": "2026-01-01T00:01:00.000Z",
           "updatedAt": "2026-01-01T00:01:00.000Z"
         },
         {
-          "id": "t-brew-ratio",
-          "term": "粉水比（Brew ratio）",
+          "id": "t-commit",
+          "term": "提交（Commit）",
           "aliases": [
-            "粉水比",
-            "Brew ratio"
+            "版本记录",
+            "Commit"
           ],
           "pos": "名词",
-          "definition": "咖啡粉重量和用水的比例。",
-          "explain": "像配方里的水量刻度：例如 1 克咖啡粉配 15 克水，可以写成 1:15。",
-          "example": "15 克咖啡粉用 225 克水，粉水比是多少？",
-          "exampleResult": "1:15（225 ÷ 15 = 15）。",
+          "definition": "记录一组文件快照及其元数据（作者、时间、父提交和提交说明）的对象。",
+          "explain": "提交是不可变的快照，通常用提交哈希或标签引用。",
+          "example": "为修复登录页样式的改动创建一个提交。",
+          "exampleResult": "新提交保存该改动的文件快照，并指向它的父提交。",
           "exampleImage": "",
           "related": [
-            "萃取（Extraction）",
-            "研磨度（Grind size）"
+            "暂存区（Staging area）",
+            "分支（Branch）"
           ],
           "tags": [
-            "示例"
+            "基础"
           ],
-          "tool": "计时电子秤",
+          "tool": "Git",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        },
+        {
+          "id": "t-staging-area",
+          "term": "暂存区（Staging area）",
+          "aliases": [
+            "索引",
+            "Index"
+          ],
+          "pos": "名词",
+          "definition": "介于工作区与提交之间的区域，用来选择下一次提交包含的改动。",
+          "explain": "通过 git add 把工作区的改动放入暂存区；git commit 只记录暂存区中的内容。",
+          "example": "把两个相关文件的修改加入暂存区后提交。",
+          "exampleResult": "提交只包含暂存区中的这两个文件改动。",
+          "exampleImage": "",
+          "related": [
+            "提交（Commit）",
+            "仓库（Repository）"
+          ],
+          "tags": [
+            "基础"
+          ],
+          "tool": "Git",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        },
+        {
+          "id": "t-branch",
+          "term": "分支（Branch）",
+          "aliases": [
+            "Branch"
+          ],
+          "pos": "名词",
+          "definition": "指向某一提交的可移动引用，用来隔离不同的开发工作。",
+          "explain": "新建分支会创建一个指向所选提交的引用；该分支上的新提交会让这个引用向前移动。",
+          "example": "从主干创建一个用于实现搜索功能的分支。",
+          "exampleResult": "新分支与主干指向同一个提交；在该分支上创建的新提交只属于该分支。",
+          "exampleImage": "",
+          "related": [
+            "合并（Merge）",
+            "拉取请求（Pull request）"
+          ],
+          "tags": [
+            "协作"
+          ],
+          "tool": "Git",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        },
+        {
+          "id": "t-merge",
+          "term": "合并（Merge）",
+          "aliases": [
+            "Merge"
+          ],
+          "pos": "名词",
+          "definition": "把两个分支的提交历史整合到一起的操作。",
+          "explain": "若两个分支自共同祖先以来修改了不同内容，Git 通常可以自动生成合并提交。",
+          "example": "将功能分支合并回主干分支。",
+          "exampleResult": "主干分支包含功能分支的提交，并生成合并提交或完成快进。",
+          "exampleImage": "",
+          "related": [
+            "分支（Branch）",
+            "合并冲突（Merge conflict）"
+          ],
+          "tags": [
+            "协作"
+          ],
+          "tool": "Git",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        },
+        {
+          "id": "t-merge-conflict",
+          "term": "合并冲突（Merge conflict）",
+          "aliases": [
+            "Merge conflict"
+          ],
+          "pos": "名词",
+          "definition": "合并或变基时，不同提交对同一文件同一位置做出不兼容修改，Git 无法自动决定保留哪一方的情况。",
+          "explain": "Git 在冲突文件中标记两边的改动，需要人工编辑解决并再次提交。",
+          "example": "两人修改了同一段配置后合并分支，出现了合并冲突。",
+          "exampleResult": "合并暂停，等待编辑冲突文件并提交解决结果。",
+          "exampleImage": "",
+          "related": [
+            "合并（Merge）"
+          ],
+          "tags": [
+            "协作"
+          ],
+          "tool": "Git",
+          "createdAt": "2026-01-01T00:01:00.000Z",
+          "updatedAt": "2026-01-01T00:01:00.000Z"
+        },
+        {
+          "id": "t-pull-request",
+          "term": "拉取请求（Pull request）",
+          "aliases": [
+            "PR",
+            "Pull request"
+          ],
+          "pos": "名词",
+          "definition": "托管平台上请求把一个分支的改动合并到目标分支的协作机制。",
+          "explain": "开发者先推送分支，再在平台上发起请求，经评审后合并；GitHub 等平台以此作为合并前的审查入口。",
+          "example": "为功能分支创建一个拉取请求，请求合并到主干。",
+          "exampleResult": "平台展示改动差异，供评审者审阅后合并。",
+          "exampleImage": "",
+          "related": [
+            "分支（Branch）",
+            "合并（Merge）"
+          ],
+          "tags": [
+            "协作"
+          ],
+          "tool": "GitHub",
           "createdAt": "2026-01-01T00:01:00.000Z",
           "updatedAt": "2026-01-01T00:01:00.000Z"
         }
       ],
       "flows": [
         {
-          "id": "fl-sample-pour-over",
-          "title": "从零开始冲一杯手冲咖啡（示例）",
-          "description": "合成示例流程，仅用于演示术语库的流程结构。",
+          "id": "fl-feature-branch",
+          "title": "特性分支协作流程",
+          "description": "在团队仓库中通过分支、拉取请求和评审合入改动的典型流程。",
           "steps": [
             {
               "id": "s-1",
-              "title": "准备器具和原料",
-              "detail": "准备咖啡豆、磨豆机、滤杯、滤纸、手冲壶、电子秤和计时器。",
+              "title": "创建分支",
+              "detail": "从主干分支创建一个命名清晰的特性分支。",
               "terms": [
-                "研磨度（Grind size）",
-                "粉水比（Brew ratio）"
+                "分支（Branch）"
               ],
               "tools": [
-                "磨豆机",
-                "计时电子秤"
+                "Git"
               ]
             },
             {
               "id": "s-2",
-              "title": "确定配方",
-              "detail": "先决定咖啡粉重量和用水量，从而确定粉水比。",
+              "title": "开发并暂存改动",
+              "detail": "在分支上修改文件，把准备提交的改动加入暂存区。",
               "terms": [
-                "粉水比（Brew ratio）"
+                "暂存区（Staging area）"
               ],
               "tools": [
-                "计时电子秤"
+                "Git"
               ]
             },
             {
               "id": "s-3",
-              "title": "研磨并注水",
-              "detail": "按需要的研磨度磨豆，然后开始注水萃取；记录时间和味道，再调整参数。",
+              "title": "提交改动",
+              "detail": "把暂存区内容提交到特性分支，并写明简洁的提交说明。",
               "terms": [
-                "研磨度（Grind size）",
-                "萃取（Extraction）"
+                "提交（Commit）"
               ],
               "tools": [
-                "磨豆机",
-                "计时电子秤"
+                "Git"
+              ]
+            },
+            {
+              "id": "s-4",
+              "title": "推送并创建拉取请求",
+              "detail": "把分支推送到远程仓库，再创建拉取请求请求合入主干。",
+              "terms": [
+                "拉取请求（Pull request）"
+              ],
+              "tools": [
+                "Git"
+              ]
+            },
+            {
+              "id": "s-5",
+              "title": "评审与合并",
+              "detail": "评审通过后合并分支；若出现合并冲突，先解决冲突再完成合并。",
+              "terms": [
+                "合并（Merge）",
+                "合并冲突（Merge conflict）"
+              ],
+              "tools": [
+                "Git"
               ]
             }
           ],
@@ -157,25 +292,31 @@
       ],
       "tools": [
         {
-          "id": "tl-sample-scale",
-          "name": "计时电子秤",
+          "id": "tl-git",
+          "name": "Git",
           "installed": true,
-          "summary": "示例中的计时与称重工具，用来称量咖啡粉和水量并记录时间。",
+          "summary": "分布式版本控制系统，用于记录文件变更和协调多人开发。",
           "capabilities": [
-            "称量咖啡粉和水量",
-            "记录萃取时间"
+            "初始化仓库并记录文件快照",
+            "创建与切换分支",
+            "合并分支并解决冲突",
+            "与远程仓库同步提交"
           ],
           "examples": [
             {
-              "title": "示例：称 15 克咖啡粉",
-              "description": "把咖啡粉放入滤杯后清零，再称取 15 克。",
-              "link": ""
+              "title": "创建特性分支",
+              "description": "git switch -c feature/search",
+              "link": "https://git-scm.com/docs/git-switch"
             }
           ],
-          "links": [],
+          "links": [
+            "https://git-scm.com/"
+          ],
           "terms": [
-            "粉水比（Brew ratio）",
-            "研磨度（Grind size）"
+            "仓库（Repository）",
+            "提交（Commit）",
+            "分支（Branch）",
+            "合并（Merge）"
           ],
           "createdAt": "2026-01-01T00:02:00.000Z",
           "updatedAt": "2026-01-01T00:02:00.000Z"
@@ -183,23 +324,34 @@
       ],
       "tasks": [
         {
-          "id": "tk-sample-intro",
-          "title": "先讲讲手冲咖啡是什么",
-          "description": "我对咖啡不太懂，想先知道手冲咖啡是什么、需要哪些工具，以及常见的几个术语是什么意思。先别给我太多细节，用简单的比喻说明就行。",
+          "id": "tk-git-concepts",
+          "title": "解释几个 Git 基础概念",
+          "description": "我对 Git 不太熟悉。请先用简明的话解释仓库、提交和分支分别是什么，再说明它们之间的关系。",
           "tags": [
-            "示例",
-            "入门"
+            "入门",
+            "概念"
           ],
           "createdAt": "2026-01-01T00:02:00.000Z",
           "updatedAt": "2026-01-01T00:02:00.000Z"
         },
         {
-          "id": "tk-sample-ratio",
-          "title": "帮我看这份手冲配方",
-          "description": "我有一份手冲配方：15 克咖啡粉、225 克水。请先确认粉水比是多少，再用新手能听懂的话解释研磨度和萃取这两个词。",
+          "id": "tk-feature-branch",
+          "title": "把改动整理到功能分支",
+          "description": "我想把搜索功能的改动放到一个单独的分支上，并在提交前检查暂存区里有哪些文件。请说明需要哪些命令以及每一步的作用。",
           "tags": [
-            "示例",
-            "入门"
+            "入门",
+            "协作"
+          ],
+          "createdAt": "2026-01-01T00:02:00.000Z",
+          "updatedAt": "2026-01-01T00:02:00.000Z"
+        },
+        {
+          "id": "tk-merge-conflict",
+          "title": "解决一次合并冲突",
+          "description": "合并功能分支时出现了冲突。请说明冲突文件的常见标记，以及如何修改、重新暂存并完成合并。",
+          "tags": [
+            "协作",
+            "排错"
           ],
           "createdAt": "2026-01-01T00:02:00.000Z",
           "updatedAt": "2026-01-01T00:02:00.000Z"
@@ -213,23 +365,27 @@
     {
       "id": "log-sample-001",
       "at": "2026-01-01T00:04:00.000Z",
-      "task": "示例：了解手冲咖啡的基础术语",
+      "task": "学习 Git 分支与合并基础",
       "domainIds": [
-        "coffee-brewing"
+        "git-collaboration"
       ],
-      "userWording": "idk 我想先弄懂手冲咖啡的几个词",
+      "userWording": "Git 的分支和合并是什么关系？",
       "ambiguities": [
-        "用户想先了解器具还是先了解萃取术语（示例）"
+        "用户希望理解概念关系，还是需要具体操作命令"
       ],
       "assumptions": [
-        "先给出三个基础术语和一段流程（示例）"
+        "先解释仓库、提交、分支、合并之间的关系，再补充最小命令示例"
       ],
       "assessment": {
-        "coffee-brewing": {
-          "level": "novice"
-        }
+        "domainIds": [
+          "git-collaboration"
+        ],
+        "levels": {
+          "git-collaboration": "novice"
+        },
+        "descriptionAbility": "能提出概念问题，尚未用版本控制术语描述操作细节。"
       },
-      "outcome": "示例：已写入基础术语与流程；本记录为合成内容。"
+      "outcome": "补充了仓库、提交、分支、合并与拉取请求等术语。"
     }
   ]
 }

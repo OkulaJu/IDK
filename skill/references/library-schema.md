@@ -2,6 +2,12 @@
 
 术语库由 DSH 插件「IDK 术语库」（`dsh-idk-glossary`）提供的数据接口读写；唯一数据源是存储目录下的 `library.json`。本文件是 `SKILL.md` 的参考，不必整份读入对话，按需取用。
 
+## 写入前必读：文体与时间用语
+
+- **词典体**：术语库条目按词典/手册体撰写——客观、简洁、以词条为中心；先给定义，再给浅白释义和独立例句，不写聊天、教程长段、故事、感叹或广告式评价。
+- **时间中性**：`definition`、`explain`、`example`、`exampleResult`、流程步骤、工具说明、任务描述中不使用“今天、昨天、明天、本次、上次、目前、最近、刚才、刚刚、即将”等相对时间词，也不写“目前版本”“最近发布”这类会随时间失效的表述。确需时间点时写绝对日期（如 2026-12-29）或明确的版本号。时间由系统字段 `createdAt` / `updatedAt` / `at` 记录，不写进正文；`userWording` 尽量转述为时间中性的话。
+- 写入工具不会替你检查这些规则，写入前请按 `SKILL.md` 的「术语集质量规范」自查。
+
 ## 工具动作
 
 | action | 必填 | 含义 |
@@ -24,7 +30,7 @@
 | --- | --- |
 | `id` | 领域 id，建议英文小写短横线；省略时由标题生成 |
 | `title` | 领域标题（必填） |
-| `summary` | 一两句简介 |
+| `summary` | 一两句客观简介 |
 | `kind` | `domain`（默认）或 `cross`（跨领域协作） |
 | `level` | 建议讲解深浅，自由文本（如“入门”“进阶”） |
 
@@ -35,10 +41,10 @@
 | `term` | 术语名（新建必填） |
 | `aliases` | 别名 / 原文，字符串数组 |
 | `pos` | 词性 |
-| `definition` | 定义（新建时 `definition` 或 `explain` 至少有一个） |
-| `explain` | 用目标用户能懂的话解释 |
-| `example` | 例句（用户视角的句子） |
-| `exampleResult` | 例句的结果 / 含义 |
+| `definition` | 一至两句准确、客观的定义（新建时 `definition` 或 `explain` 至少有一个） |
+| `explain` | 浅白释义：把定义换成目标用户能懂的话，一至三句，仍保持词典的克制 |
+| `example` | 独立、完整、可脱离对话的规范例句（不使用相对时间词） |
+| `exampleResult` | 对例句的简短释义或结论 |
 | `exampleImage` | 图示路径或链接（仅作为文本展示） |
 | `related` | 相关术语，填词条名或 id |
 | `tags` | 标签 |
@@ -46,15 +52,15 @@
 
 ### flow（流程）
 
-`title`、`description`、`steps`：步骤数组，每项 `{id?, title, detail, terms: [术语名或id], tools: [工具名]}`。更新时提供 `steps` 会整体替换步骤；步骤 id 可省略，会自动生成。
+`title`、`description`、`steps`：步骤数组，每项 `{id?, title, detail, terms: [术语名或id], tools: [工具名]}`。步骤标题用简练的动词短语或名词短语，`detail` 可操作、时间中性。更新时提供 `steps` 会整体替换步骤；步骤 id 可省略，会自动生成。
 
 ### tool（工具）
 
-`name`、`installed`（`true` 可用 / `false` 本机未安装 / `null` 待核实）、`summary`、`capabilities`、`examples`（`{title, description, link}`）、`links`、`terms`。
+`name`、`installed`（`true` 可用 / `false` 本机未安装 / `null` 待核实）、`summary`（客观描述，不写推荐语）、`capabilities`、`examples`（`{title, description, link}`）、`links`、`terms`。
 
 ### task（完整任务措辞）
 
-`title`、`description`（用户口吻的完整任务描述，新建必填）、`tags`。
+`title`、`description`（用户口吻的第一人称完整任务描述，新建必填）、`tags`。这部分是措辞参考，不是词条，但仍应时间中性。
 
 ### profile（用户理解画像）
 
@@ -64,30 +70,30 @@
 
 ### log（会话记录）
 
-`task`（必填）、`domainIds`、`userWording`、`ambiguities`、`assumptions`、`assessment`（字符串或对象）、`outcome`。
+`task`（必填）、`domainIds`、`userWording`（尽量转述为时间中性的措辞）、`ambiguities`、`assumptions`、`assessment`（字符串或对象）、`outcome`。时间由 `at` 字段自动记录，不必写进正文。
 
 ## 调用示例
 
 ```json
-{"action": "write", "kind": "domain", "data": {"id": "blender-modeling", "title": "Blender 建模", "summary": "用网格与节点制作三维模型。", "level": "入门"}}
+{"action": "write", "kind": "domain", "data": {"id": "git-collaboration", "title": "Git 版本控制与协作", "summary": "分布式版本控制系统 Git 的核心概念与团队协作流程。", "level": "入门"}}
 ```
 
 ```json
-{"action": "write", "kind": "term", "domain": "blender-modeling", "items": [
-  {"term": "拓扑", "pos": "名词", "aliases": ["Topology"], "definition": "模型表面顶点、边、面的连接关系。", "explain": "可以把它理解成模型表面的“接线方式”。", "example": "这个模型表面好乱。", "exampleResult": "用户想表达的通常是布线混乱，会影响后续修形。", "related": ["布线"]}
+{"action": "write", "kind": "term", "domain": "git-collaboration", "items": [
+  {"term": "分支（Branch）", "pos": "名词", "aliases": ["Branch"], "definition": "指向某一提交的可移动引用，用来隔离不同的开发工作。", "explain": "新建分支会创建一个指向当前提交的引用；该分支上的新提交会让这个引用向前移动。", "example": "从主干创建一个用于实现搜索功能的分支。", "exampleResult": "新分支指向主干当时的提交，后续提交记录在新分支上。", "related": ["合并（Merge）", "拉取请求（Pull request）"]}
 ]}
 ```
 
 ```json
-{"action": "write", "kind": "flow", "domain": "blender-modeling", "data": {"title": "从参考图到白模", "steps": [{"title": "看懂参考图", "detail": "拆解体块和比例。", "terms": ["拓扑"]}]}}
+{"action": "write", "kind": "flow", "domain": "git-collaboration", "data": {"title": "特性分支协作流程", "steps": [{"title": "创建分支", "detail": "从主干分支创建一个命名清晰的特性分支。", "terms": ["分支（Branch）"], "tools": ["Git"]}]}}
 ```
 
 ```json
-{"action": "write", "kind": "profile", "domain": "blender-modeling", "data": {"level": "novice", "descriptionAbility": "能说清目标，但术语较少。", "evidence": ["用“表面好乱”描述拓扑问题"], "misconceptions": ["可能把拓扑和面数混为一谈（待验证）"], "preferences": ["喜欢带例句的解释"]}}
+{"action": "write", "kind": "profile", "domain": "git-collaboration", "data": {"level": "novice", "descriptionAbility": "能说明想用分支隔离改动，但尚未掌握暂存区与提交的区别。", "evidence": ["用“把改动单独放一个分支”描述功能开发流程"], "misconceptions": ["可能把提交理解为保存文件当前状态，而非不可变快照（待验证）"], "preferences": ["先看简明定义，再看命令示例"]}}
 ```
 
 ```json
-{"action": "log", "data": {"task": "把参考图做成可编辑白模", "domainIds": ["blender-modeling"], "userWording": "帮我照着图做个模型", "ambiguities": ["只做形体还是连材质一起做"], "assumptions": ["先只做白模"], "assessment": {"level": "novice"}, "outcome": "已生成术语表并开始建模"}}
+{"action": "log", "data": {"task": "学习 Git 分支与合并基础", "domainIds": ["git-collaboration"], "userWording": "Git 的分支和合并是什么关系？", "ambiguities": ["需要概念关系还是具体命令"], "assumptions": ["先解释概念关系，再给最小命令示例"], "assessment": {"domainIds": ["git-collaboration"], "levels": {"git-collaboration": "novice"}, "descriptionAbility": "能提出概念问题，尚未用版本控制术语描述操作细节。"}, "outcome": "补充了仓库、提交、分支与合并等术语。"}}
 ```
 
 ## 存储目录与导出文件
