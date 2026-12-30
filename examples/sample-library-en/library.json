@@ -1,0 +1,433 @@
+{
+  "version": 2,
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:05:00.000Z",
+  "domains": {
+    "git-collaboration": {
+      "title": "Git Version Control and Collaboration",
+      "aliases": [],
+      "summary": "Core concepts and team collaboration workflows of Git, a distributed version control system.",
+      "level": "Beginner",
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:05:00.000Z"
+    }
+  },
+  "terms": {
+    "t-repository": {
+      "term": "Repository",
+      "aliases": [
+        "Repo"
+      ],
+      "pos": "noun",
+      "definition": "A version control store that keeps a project's files and their complete commit history.",
+      "explain": "It consists of the working tree, the staging area, and the commit history; a local repository can have a commit history independent of a remote repository.",
+      "example": "Initialize the project directory as a Git repository.",
+      "exampleResult": "A .git directory appears in that directory, and Git begins recording changes to the project.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-commit",
+        "t-remote"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "Basics"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-remote": {
+      "term": "Remote",
+      "aliases": [
+        "Remote repository"
+      ],
+      "pos": "noun",
+      "definition": "A copy of a repository hosted on a server or platform, used to push and fetch commits.",
+      "explain": "A local repository links to it through remote references; git push sends commits, while git fetch or git pull retrieves commits.",
+      "example": "Push the local main branch to a remote named origin.",
+      "exampleResult": "The corresponding branch in the remote repository updates to the same commit as the local main branch.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-repository",
+        "t-pull-request"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "Collaboration"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-commit": {
+      "term": "Commit",
+      "aliases": [],
+      "pos": "noun",
+      "definition": "An object that records a snapshot of a set of files together with metadata such as the author, time, parent commits, and commit message.",
+      "explain": "A commit is an immutable snapshot, usually referenced by its commit hash or by a tag.",
+      "example": "Create a commit for a change that fixes the login page styling.",
+      "exampleResult": "The new commit saves a snapshot of that change and points to its parent commit.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-staging-area",
+        "t-branch"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "Basics"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-staging-area": {
+      "term": "Staging area",
+      "aliases": [
+        "Index",
+        "Staging"
+      ],
+      "pos": "noun",
+      "definition": "An intermediate area between the working tree and a commit, used to select the changes for the next commit.",
+      "explain": "git add moves changes from the working tree into the staging area; git commit records only what is in the staging area.",
+      "example": "Stage changes to two related files, then commit them.",
+      "exampleResult": "The commit contains only those two file changes from the staging area.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-commit",
+        "t-repository"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "Basics"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-branch": {
+      "term": "Branch",
+      "aliases": [],
+      "pos": "noun",
+      "definition": "A movable reference that points to a commit, used to isolate separate lines of development.",
+      "explain": "Creating a branch creates a reference to the chosen commit; new commits on that branch move the reference forward.",
+      "example": "Create a branch from the main branch to implement a search feature.",
+      "exampleResult": "The new branch and the main branch point to the same commit; new commits made on the new branch belong only to that branch.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-merge",
+        "t-pull-request"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "Collaboration"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-merge": {
+      "term": "Merge",
+      "aliases": [],
+      "pos": "noun",
+      "definition": "The operation of integrating the commit histories of two branches.",
+      "explain": "If two branches have changed different content since their common ancestor, Git can usually create a merge commit automatically.",
+      "example": "Merge the feature branch back into the main branch.",
+      "exampleResult": "The main branch contains the commits from the feature branch, either through a merge commit or a fast-forward.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-branch",
+        "t-merge-conflict"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "Collaboration"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-merge-conflict": {
+      "term": "Merge conflict",
+      "aliases": [
+        "Conflict"
+      ],
+      "pos": "noun",
+      "definition": "A situation during a merge or rebase in which different commits make incompatible changes to the same location in the same file, so Git cannot automatically decide which side to keep.",
+      "explain": "Git marks both sides of the change in the conflicted file; a person must edit the file to resolve the conflict and commit the result.",
+      "example": "Two people changed the same configuration block, and a merge of their branches produced a merge conflict.",
+      "exampleResult": "The merge pauses until the conflicted file is edited and the resolution is committed.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-merge"
+      ],
+      "toolIds": [
+        "tl-git"
+      ],
+      "tags": [
+        "Collaboration"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "t-pull-request": {
+      "term": "Pull request",
+      "aliases": [
+        "PR"
+      ],
+      "pos": "noun",
+      "definition": "A collaboration mechanism on a hosting platform for requesting that changes from one branch be merged into a target branch.",
+      "explain": "A developer pushes a branch, opens a request on the platform, and merges after review; platforms such as GitHub use pull requests as a review step before merging.",
+      "example": "Open a pull request for the feature branch, requesting a merge into the main branch.",
+      "exampleResult": "The platform displays the diff for reviewers to inspect before merging.",
+      "exampleImage": "",
+      "domainId": "git-collaboration",
+      "relatedIds": [
+        "t-branch",
+        "t-merge"
+      ],
+      "toolIds": [
+        "tl-github"
+      ],
+      "tags": [
+        "Collaboration"
+      ],
+      "createdAt": "2026-01-01T00:01:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    }
+  },
+  "tools": {
+    "tl-git": {
+      "name": "Git",
+      "aliases": [],
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "installed": true,
+      "summary": "A distributed version control system for recording file changes and coordinating development among multiple people.",
+      "capabilities": [
+        "Initialize repositories and record file snapshots",
+        "Create and switch branches",
+        "Merge branches and resolve conflicts",
+        "Synchronize commits with remote repositories"
+      ],
+      "examples": [
+        {
+          "title": "Create a feature branch",
+          "description": "git switch -c feature/search",
+          "link": "https://git-scm.com/docs/git-switch"
+        }
+      ],
+      "links": [
+        "https://git-scm.com/"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    },
+    "tl-github": {
+      "name": "GitHub",
+      "aliases": [
+        "GitHub platform"
+      ],
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "installed": null,
+      "summary": "A code hosting platform that hosts Git repositories and supports Issues, pull requests, and review collaboration.",
+      "capabilities": [
+        "Host remote repositories",
+        "Manage pull requests and code review",
+        "Automate collaboration workflows through the REST API"
+      ],
+      "examples": [
+        {
+          "title": "Open a pull request",
+          "description": "Create a pull request for a feature branch on GitHub",
+          "link": "https://docs.github.com/"
+        }
+      ],
+      "links": [
+        "https://github.com/"
+      ],
+      "createdAt": "2026-12-29T14:18:59.770Z",
+      "updatedAt": "2026-12-29T14:19:53.322Z"
+    }
+  },
+  "flows": {
+    "fl-feature-branch": {
+      "title": "Feature branch collaboration workflow",
+      "description": "A typical workflow for integrating changes into a team repository through branches, pull requests, and review.",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "steps": [
+        {
+          "id": "s-1",
+          "title": "Create a branch",
+          "detail": "Create a clearly named feature branch from the main branch.",
+          "termIds": [
+            "t-branch"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-2",
+          "title": "Develop and stage changes",
+          "detail": "Edit files on the branch and add the changes you plan to commit to the staging area.",
+          "termIds": [
+            "t-staging-area"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-3",
+          "title": "Commit changes",
+          "detail": "Commit the contents of the staging area to the feature branch with a concise commit message.",
+          "termIds": [
+            "t-commit"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-4",
+          "title": "Push and open a pull request",
+          "detail": "Push the branch to the remote repository, then open a pull request to merge it into the main branch.",
+          "termIds": [
+            "t-pull-request"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        },
+        {
+          "id": "s-5",
+          "title": "Review and merge",
+          "detail": "Merge the branch after review; if a merge conflict appears, resolve it before completing the merge.",
+          "termIds": [
+            "t-merge",
+            "t-merge-conflict"
+          ],
+          "toolIds": [
+            "tl-git"
+          ]
+        }
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    }
+  },
+  "tasks": {
+    "tk-git-concepts": {
+      "title": "Explain a few basic Git concepts",
+      "description": "I'm not very familiar with Git. Please first explain what a repository, a commit, and a branch are, then describe how they relate to one another.",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "tags": [
+        "Beginner",
+        "Concepts"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    },
+    "tk-feature-branch": {
+      "title": "Organize changes on a feature branch",
+      "description": "I want to put the changes for a search feature on a separate branch and check which files are in the staging area before committing. Please explain which commands are needed and what each step does.",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "tags": [
+        "Beginner",
+        "Collaboration"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    },
+    "tk-merge-conflict": {
+      "title": "Resolve a merge conflict",
+      "description": "A conflict appeared when merging a feature branch. Please explain the common markers in a conflicted file, and how to edit the file, stage it again, and complete the merge.",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "tags": [
+        "Collaboration",
+        "Troubleshooting"
+      ],
+      "createdAt": "2026-01-01T00:02:00.000Z",
+      "updatedAt": "2026-01-01T00:02:00.000Z"
+    }
+  },
+  "profile": {
+    "summary": "Prefers to understand the core concepts before taking action and has limited mastery of version control terminology.",
+    "notes": [
+      "When explaining a command, state which area it affects: the working tree, the staging area, or the commit history."
+    ],
+    "domains": {
+      "git-collaboration": {
+        "level": "novice",
+        "descriptionAbility": "Can explain wanting to isolate changes with a branch, but does not yet distinguish the staging area from a commit.",
+        "evidence": [
+          "Described the feature development workflow as 'putting changes on a separate branch'",
+          "Asked about the difference between the staging area and a commit"
+        ],
+        "misconceptions": [
+          "May understand a commit as an ordinary copy of a file's state rather than an immutable snapshot (to be verified)"
+        ],
+        "preferences": [
+          "Read a concise definition first, then look at the specific commands and examples"
+        ],
+        "updatedAt": "2026-01-01T00:03:00.000Z"
+      }
+    },
+    "updatedAt": "2026-01-01T00:03:00.000Z"
+  },
+  "favorites": [],
+  "sessions": [
+    {
+      "id": "log-sample-001",
+      "at": "2026-01-01T00:04:00.000Z",
+      "task": "Learn the basics of Git branches and merges",
+      "domainIds": [
+        "git-collaboration"
+      ],
+      "userWording": "How are Git branches and merges related?",
+      "ambiguities": [
+        "Does the user want to understand the conceptual relationship or needs specific commands?"
+      ],
+      "assumptions": [
+        "First explain how repositories, commits, branches, and merges relate, then add minimal command examples"
+      ],
+      "assessment": {
+        "domainIds": [
+          "git-collaboration"
+        ],
+        "levels": {
+          "git-collaboration": "novice"
+        },
+        "descriptionAbility": "Can ask conceptual questions but has not yet used version control terminology to describe operational details."
+      },
+      "outcome": "Added terms such as repository, commit, branch, merge, and pull request."
+    }
+  ],
+  "settings": {
+    "implicitCollection": true
+  }
+}

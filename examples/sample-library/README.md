@@ -19,3 +19,5 @@
 ```
 
 随后打开 DSH 左侧的「IDK 术语库」面板即可看到示例内容。预览结束后把 `storeDir` 改回或删除即可，不会影响你的术语库。
+
+英文示例见 [`../sample-library-en/`](../sample-library-en/README.md)。

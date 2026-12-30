@@ -1,5 +1,7 @@
 # IDK
 
+**简体中文** | [English](README.en.md)
+
 > 先校准表达，再把事做成；也可以先带你探索，把概念弄懂。
 
 > ⚠️ **实验性功能警告**：IDK 目前仍处于实验与打磨阶段，功能、数据结构（例如已从 v1 升级到 v2）、界面和交互方式都可能随时发生变化，甚至出现不兼容的调整。请先备份术语库（`~/.dsh/idk`）后再试用，并自行判断是否适合用于重要数据。
@@ -98,6 +100,7 @@
 ```text
 IDK/
 ├── README.md                      中文总览、演示与安装说明（本文件）
+├── README.en.md                   英文版总览、演示与安装说明
 ├── LICENSE                        MIT 许可证
 ├── package.json                   DSH 插件包清单（仓库根目录即插件包）
 ├── cordis.patch.yml               插件注册补丁
@@ -114,7 +117,10 @@ IDK/
 │       ├── glossary-template.md
 │       └── implicit-collection.md    每轮注入的隐式收集指引
 └── examples/
-    └── sample-library/            示例术语库（v2）：Git 版本控制与协作
+    ├── sample-library/            示例术语库（v2）：Git 版本控制与协作（中文）
+    │   ├── library.json
+    │   └── README.md
+    └── sample-library-en/         英文示例术语库（v2）：Git 版本控制与协作
         ├── library.json
         └── README.md
 ```
@@ -228,7 +234,7 @@ dsh plugin --profile desktop add github:OkulaJu/IDK
 
 ## 示例数据
 
-[`examples/sample-library/`](examples/sample-library/README.md) 是一份以“Git 版本控制与协作”为主题的示例术语库（schema v2），用来展示基础领域、词典术语、工具、流程、任务措辞、画像和会话记录。上方演示截图即由这份示例数据生成。
+[`examples/sample-library/`](examples/sample-library/README.md) 是一份以“Git 版本控制与协作”为主题的示例术语库（schema v2），用来展示基础领域、词典术语、工具、流程、任务措辞、画像和会话记录。上方演示截图即由这份示例数据生成。英文版示例见 [`examples/sample-library-en/`](examples/sample-library-en/README.md)。
 
 要预览示例，可以把 [`examples/sample-library/library.json`](examples/sample-library/library.json) 复制到一个单独的目录（不要覆盖你的 `~/.dsh/idk/library.json`），再把插件的 `storeDir` 指向那个目录。
 
@@ -243,8 +249,6 @@ dsh plugin --profile desktop add github:OkulaJu/IDK
 
 - 当前版本号：`1.1.0`；Git 标签与 GitHub Release：[`v1.1.0`](https://github.com/OkulaJu/IDK/releases/tag/v1.1.0)。
 - 兼容性：在 DSH `0.4.0-rc.2`（desktop profile）上验证了插件加载、面板渲染、本地数据读取、收藏与隐式收集开关、Host 自测和术语库读写；`engines.dsh` 为 `^0.4.0-rc.2`，表示支持 `0.4.0-rc.2` 及其兼容的 `0.4.x` 版本。
-- 主要变化：schema v2 归一化术语库与 v1 自动迁移、条目收藏、隐式收集开关、统一整理入口、基础领域规范和更新后的技能与演示文档。
-- 旧版 `v1.0.0` 的标签和 Release 保留，不包含上述功能。
 
 ## 许可证
 
