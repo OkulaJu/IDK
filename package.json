@@ -1,6 +1,6 @@
 {
   "name": "dsh-idk-glossary",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "IDK terminology library: an IDK glossary panel in the DSH sidebar and the idk_library agent tool for reading and updating the local store maintained by the idk skill.",
   "license": "MIT",
   "keywords": [
@@ -38,7 +38,7 @@
     "examples"
   ],
   "engines": {
-    "dsh": "^0.4.0-rc.1"
+    "dsh": "^0.4.0-rc.2"
   },
   "dsh": {
     "bundle": {
