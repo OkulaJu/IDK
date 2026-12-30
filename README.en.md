@@ -19,55 +19,55 @@
 
 ## Demo
 
-The screenshots below come from the running DSH panel using the Chinese sample library (`examples/sample-library/`); they show the Chinese UI. The panel follows the DSH language setting and also has an English interface.
+The screenshots below come from the running DSH panel using the English sample library (`examples/sample-library-en/`) and the English interface.
 
 ### Browsing terms
 
 Browse terms by foundational domain. Entries use dictionary style: a definition first, then a plain-language explanation and an independent example. Examples can be expanded when needed, and each card can be starred from its top-right corner.
 
-![IDK glossary: browsing terms, definitions, and plain-language explanations by foundational domain](docs/demo/01-terms.png)
+![IDK glossary: browsing terms, definitions, and plain-language explanations by foundational domain](docs/demo/en/01-terms.png)
 
 ### Flows and linked terms
 
 Flows are shown as numbered steps. Terms referenced by a step are clickable and jump to the corresponding entry with a highlight. A flow can be linked to several foundational domains.
 
-![IDK glossary: flow steps and clickable terms](docs/demo/02-flow.png)
+![IDK glossary: flow steps and clickable terms](docs/demo/en/02-flow.png)
 
 ### Tool notes
 
 Records a tool's local availability, capabilities, examples, links, and related terms.
 
-![IDK glossary: tool capabilities and availability](docs/demo/03-tools.png)
+![IDK glossary: tool capabilities and availability](docs/demo/en/03-tools.png)
 
 ### Task phrasing reference
 
 Each foundational domain provides several complete first-person task descriptions that can be said to an agent as-is.
 
-![IDK glossary: complete task phrasing examples](docs/demo/04-tasks.png)
+![IDK glossary: complete task phrasing examples](docs/demo/en/04-tasks.png)
 
 ### Learner profile
 
 Records understanding level, description ability, evidence, and wording preferences per foundational domain, and uses them to tune explanations.
 
-![IDK glossary: understanding and description-ability profile](docs/demo/05-profile.png)
+![IDK glossary: understanding and description-ability profile](docs/demo/en/05-profile.png)
 
 ### Global search
 
 Searches terms, aliases, definitions, examples, flow steps, tools, and task phrasing. Results are field-level snippets; click one to go straight to the entry.
 
-![IDK glossary: field-level results for the search term "branch"](docs/demo/06-search.png)
+![IDK glossary: field-level results for the search term "branch"](docs/demo/en/06-search.png)
 
 ### Favorites
 
 Starring an item writes the favorite to the local glossary. The **Favorites** page collects favorite terms, flows, tools, and task phrasing for quick review or removal.
 
-![IDK glossary: Favorites view](docs/demo/07-favorites.png)
+![IDK glossary: Favorites view](docs/demo/en/07-favorites.png)
 
 ### Tidy up
 
 Clicking **Tidy up** first explains that it will call an agent and consume model quota. Only after you confirm does it start a cleanup in a new session: merge duplicates, fix errors, improve foundational-domain classification, trim redundancy, and complete unclear expressions.
 
-![IDK glossary: quota-consumption confirmation before Tidy up](docs/demo/08-organize-confirm.png)
+![IDK glossary: quota-consumption confirmation before Tidy up](docs/demo/en/08-organize-confirm.png)
 
 ## Features
 
@@ -111,7 +111,7 @@ IDK/
 ├── icon.svg                       Panel icon
 ├── locale/                        Chinese and English UI titles and descriptions
 ├── docs/
-│   └── demo/                      Runtime screenshots: terms, flows, tools, tasks, profile, search, favorites, Tidy up
+│   └── demo/                      Runtime screenshots (Chinese UI); en/ holds the English UI set
 ├── skill/                         idk skill source files
 │   ├── SKILL.md
 │   └── references/
@@ -236,7 +236,7 @@ Implicit collection is on by default and can be turned on or off at any time wit
 
 ## Sample data
 
-[`examples/sample-library-en/`](examples/sample-library-en/README.md) is an English-language schema v2 sample glossary on Git version control and collaboration. It demonstrates foundational domains, dictionary-style terms, tools, flows, task phrasing, the learner profile, and session records. A Chinese version is available at [`examples/sample-library/`](examples/sample-library/README.md); the screenshots above were generated from that Chinese sample.
+[`examples/sample-library-en/`](examples/sample-library-en/README.md) is an English-language schema v2 sample glossary on Git version control and collaboration. It demonstrates foundational domains, dictionary-style terms, tools, flows, task phrasing, the learner profile, and session records. A Chinese version is available at [`examples/sample-library/`](examples/sample-library/README.md). The screenshots above were generated from this English sample.
 
 To preview a sample, copy [`examples/sample-library-en/library.json`](examples/sample-library-en/library.json) into a separate directory — do not overwrite your own `~/.dsh/idk/library.json` — and point the plugin's `storeDir` at that directory.
 

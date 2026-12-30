@@ -17,7 +17,7 @@
 
 ## 演示
 
-以下截图来自运行中的 DSH 面板，使用仓库里的 Git 示例术语库（`examples/sample-library/`）。
+以下截图来自运行中的 DSH 面板，使用仓库里的 Git 示例术语库（`examples/sample-library/`）。英文界面截图见 [`README.en.md`](README.en.md) 的 Demo 部分。
 
 ### 术语浏览
 
@@ -109,7 +109,7 @@ IDK/
 ├── icon.svg                       面板图标
 ├── locale/                        中英文界面标题与描述
 ├── docs/
-│   └── demo/                      运行截图：术语、流程、工具、任务、画像、搜索、收藏、统一整理
+│   └── demo/                      运行截图；英文界面截图在 en/ 子目录
 ├── skill/                         idk 技能源文件
 │   ├── SKILL.md
 │   └── references/
